@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlataPay - Innovating Payments | Become an Agent Today</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --primary-light: #2d5a8a;
+            --accent-gold: #c9a227;
+            --accent-silver: #c0c0c0;
+            --bg-dark: #0a0f1a;
+            --bg-darker: #050810;
+            --text-white: #ffffff;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --success: #10b981;
+            --gradient-gold: linear-gradient(135deg, #c9a227 0%, #f4d03f 50%, #c9a227 100%);
+            --gradient-silver: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 50%, #c0c0c0 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* Three.js Canvas Background */
+        #three-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 15, 26, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-logo img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(201, 162, 39, 0.5);
+        }
+
+        .nav-logo h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-silver);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 15px 35px;
+            background: var(--gradient-gold);
+            border: none;
+            border-radius: 50px;
+            color: var(--bg-dark);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(201, 162, 39, 0.5);
+        }
+
+        /* Hero Section with Full-Width Video */
+        .hero {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-video-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(10, 15, 26, 0.7) 0%,
+                rgba(10, 15, 26, 0.3) 40%,
+                rgba(10, 15, 26, 0.3) 60%,
+                rgba(10, 15, 26, 0.9) 100%
+            );
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            max-width: 1400px;
+            padding: 0 30px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 12px 30px;
+            background: rgba(201, 162, 39, 0.2);
+            border: 2px solid var(--accent-gold);
+            border-radius: 50px;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(201, 162, 39, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(201, 162, 39, 0.6); }
+        }
+
+        .hero-title {
+            font-size: 5.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+
+        .hero-title span {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--text-light);
+            margin-bottom: 50px;
+            line-height: 1.5;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .hero-cta {
+            padding: 22px 55px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .hero-cta-primary {
+            background: var(--gradient-gold);
+            border: none;
+            color: var(--bg-dark);
+        }
+
+        .hero-cta-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(201, 162, 39, 0.5);
+        }
+
+        .hero-cta-secondary {
+            background: transparent;
+            border: 3px solid var(--text-white);
+            color: var(--text-white);
+        }
+
+        .hero-cta-secondary:hover {
+            background: var(--text-white);
+            color: var(--bg-dark);
+            transform: translateY(-5px);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            position: relative;
+            z-index: 10;
+            padding: 100px 50px;
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-darker) 100%);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 50px 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(201, 162, 39, 0.1), transparent);
+            animation: rotate-gradient 4s linear infinite;
+        }
+
+        @keyframes rotate-gradient {
+            100% { transform: rotate(360deg); }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 30px 60px rgba(201, 162, 39, 0.2);
+        }
+
+        .stat-number {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-label {
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Features Section with 3D Cards */
+        .features-section {
+            position: relative;
+            z-index: 10;
+            padding: 150px 50px;
+            background: var(--bg-darker);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 100px;
+        }
+
+        .section-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .section-title span {
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            font-size: 1.6rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            position: relative;
+            padding: 60px 40px;
+            background: linear-gradient(145deg, rgba(30, 58, 95, 0.3), rgba(10, 15, 26, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(201, 162, 39, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-20px) rotateX(5deg) rotateY(-5deg);
+            border-color: var(--accent-gold);
+            box-shadow: 
+                0 50px 100px rgba(0, 0, 0, 0.5),
+                0 0 100px rgba(201, 162, 39, 0.2);
+        }
+
+        .feature-icon {
+            width: 100px;
+            height: 100px;
+            background: var(--gradient-gold);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            margin-bottom: 35px;
+            box-shadow: 0 20px 40px rgba(201, 162, 39, 0.3);
+        }
+
+        .feature-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-white);
+        }
+
+        .feature-description {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* How It Works Section */
+        .how-section {
+            position: relative;
+            z-index: 10;
+            padding: 150px 50px;
+            background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-dark) 100%);
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            max-width: 1500px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 80px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-silver), var(--accent-gold));
+            border-radius: 2px;
+        }
+
+        .step-card {
+            flex: 1;
+            text-align: center;
+            padding: 40px 30px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 120px;
+            height: 120px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--bg-dark);
+            margin: 0 auto 40px;
+            box-shadow: 0 20px 50px rgba(201, 162, 39, 0.4);
+            position: relative;
+            z-index: 1;
+            transition: all 0.4s;
+        }
+
+        .step-card:hover .step-number {
+            transform: scale(1.15);
+            box-shadow: 0 30px 70px rgba(201, 162, 39, 0.6);
+        }
+
+        .step-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-white);
+        }
+
+        .step-description {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Benefits Cards */
+        .benefits-section {
+            position: relative;
+            z-index: 10;
+            padding: 150px 50px;
+            background: var(--bg-dark);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .benefit-card {
+            display: flex;
+            gap: 35px;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            transition: all 0.4s;
+            align-items: flex-start;
+        }
+
+        .benefit-card:hover {
+            background: rgba(201, 162, 39, 0.05);
+            border-color: var(--accent-gold);
+            transform: translateX(10px);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            min-width: 80px;
+            background: rgba(201, 162, 39, 0.15);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+
+        .benefit-content h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-white);
+        }
+
+        .benefit-content p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            position: relative;
+            z-index: 10;
+            padding: 150px 50px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-dark) 0%, var(--primary) 100%);
+        }
+
+        .cta-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .cta-subtitle {
+            font-size: 1.8rem;
+            color: var(--text-light);
+            margin-bottom: 60px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 28px 80px;
+            background: var(--gradient-gold);
+            border: none;
+            border-radius: 60px;
+            color: var(--bg-dark);
+            font-size: 1.6rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-decoration: none;
+            animation: cta-pulse 2s infinite;
+        }
+
+        @keyframes cta-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0.5); }
+            50% { box-shadow: 0 0 0 30px rgba(201, 162, 39, 0); }
+        }
+
+        .cta-button:hover {
+            transform: scale(1.1);
+            animation: none;
+            box-shadow: 0 30px 80px rgba(201, 162, 39, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 10;
+            padding: 80px 50px 40px;
+            background: var(--bg-darker);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+        }
+
+        .footer-logo span {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 50px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-copyright {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Floating Elements */
+        .floating-coins {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .coin {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-coin 15s infinite linear;
+        }
+
+        @keyframes float-coin {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-title { font-size: 4rem; }
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps-container { flex-wrap: wrap; }
+            .steps-container::before { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .nav-logo h1 { font-size: 1.8rem; }
+            .hero-title { font-size: 2.8rem; letter-spacing: 2px; }
+            .hero-subtitle { font-size: 1.4rem; }
+            .hero-cta { padding: 18px 40px; font-size: 1.1rem; }
+            .section-title { font-size: 2.5rem; }
+            .features-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .benefits-grid { grid-template-columns: 1fr; }
+            .footer-content { flex-direction: column; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Three.js Background Canvas -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Floating Coins -->
+    <div class="floating-coins" id="floatingCoins"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">
+            <img src="https://platapay.ph/wp-content/uploads/2024/01/cropped-platapay-favicon-180x180.png" alt="PlataPay Logo">
+            <h1>PlataPay</h1>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#benefits">Benefits</a></li>
+            <li><a href="https://platapay.ph" target="_blank">Official Site</a></li>
+        </ul>
+        <button class="nav-cta" onclick="window.open('https://platapay.ph/agent', '_blank')">Become an Agent</button>
+    </nav>
+
+    <!-- Hero Section with Full-Width Video -->
+    <section class="hero">
+        <div class="hero-video-container">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="/video/platapay-hero.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">🚀 #1 Digital Payment Platform in the Philippines</div>
+            <h1 class="hero-title">
+                <span>Innovating</span><br>
+                The Future of Payments
+            </h1>
+            <p class="hero-subtitle">
+                Join thousands of PlataPay agents earning extra income from home.<br>
+                Bills payment, e-loading, remittance, and more — all in one app.
+            </p>
+            <div class="hero-cta-group">
+                <a href="https://platapay.ph/agent" class="hero-cta hero-cta-primary" target="_blank">
+                    Start Earning Today
+                </a>
+                <a href="#features" class="hero-cta hero-cta-secondary">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">50K+</div>
+                <div class="stat-label">Active Agents</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">₱1B+</div>
+                <div class="stat-label">Monthly Transactions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Billers Available</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Support Available</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="section-header">
+            <h2 class="section-title">Why Choose <span>PlataPay</span></h2>
+            <p class="section-subtitle">
+                The most comprehensive digital payment solution designed for Filipino entrepreneurs
+            </p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3 class="feature-title">All-in-One Platform</h3>
+                <p class="feature-description">
+                    Bills payment, e-load, remittance, QR payments, and more — everything you need in a single powerful app.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3 class="feature-title">High Commissions</h3>
+                <p class="feature-description">
+                    Earn competitive commissions on every transaction. More services mean more earning opportunities.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3 class="feature-title">Bank-Grade Security</h3>
+                <p class="feature-description">
+                    Your money and data are protected with enterprise-level encryption and BSP-compliant protocols.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3 class="feature-title">Easy to Use</h3>
+                <p class="feature-description">
+                    User-friendly interface designed for everyone. Start transacting within minutes of registration.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">Real-Time Dashboard</h3>
+                <p class="feature-description">
+                    Track your earnings, transactions, and performance with our comprehensive analytics dashboard.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3 class="feature-title">Dedicated Support</h3>
+                <p class="feature-description">
+                    24/7 customer support team ready to assist you. Training and resources provided for all agents.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-section" id="how-it-works">
+        <div class="section-header">
+            <h2 class="section-title">Start in <span>3 Easy Steps</span></h2>
+            <p class="section-subtitle">
+                Becoming a PlataPay agent is quick and simple
+            </p>
+        </div>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3 class="step-title">Register Online</h3>
+                <p class="step-description">
+                    Fill out the application form with your basic information. Approval takes just 24-48 hours.
+                </p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3 class="step-title">Load Your Wallet</h3>
+                <p class="step-description">
+                    Fund your PlataPay wallet via bank transfer, GCash, or over-the-counter at partner outlets.
+                </p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3 class="step-title">Start Earning</h3>
+                <p class="step-description">
+                    Process transactions for your customers and watch your commissions grow every day.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section" id="benefits">
+        <div class="section-header">
+            <h2 class="section-title">Agent <span>Benefits</span></h2>
+            <p class="section-subtitle">
+                Exclusive perks for our valued PlataPay partners
+            </p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🏠</div>
+                <div class="benefit-content">
+                    <h3>Work From Anywhere</h3>
+                    <p>Run your business from home, a small shop, or on-the-go. All you need is a smartphone.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">📈</div>
+                <div class="benefit-content">
+                    <h3>Unlimited Income Potential</h3>
+                    <p>No caps on earnings. The more transactions you process, the more you earn.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🎓</div>
+                <div class="benefit-content">
+                    <h3>Free Training & Resources</h3>
+                    <p>Access marketing materials, training videos, and business tips to grow your network.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">⚡</div>
+                <div class="benefit-content">
+                    <h3>Instant Commission Payout</h3>
+                    <p>Commissions credited to your wallet immediately after each successful transaction.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title">Ready to Start Earning?</h2>
+            <p class="cta-subtitle">
+                Join the PlataPay family today and become part of the digital payment revolution in the Philippines!
+            </p>
+            <a href="https://platapay.ph/agent" class="cta-button" target="_blank">
+                Become an Agent Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="https://platapay.ph/wp-content/uploads/2024/01/cropped-platapay-favicon-180x180.png" alt="PlataPay">
+                <span>PlataPay</span>
+            </div>
+            <div class="footer-links">
+                <a href="https://platapay.ph" target="_blank">Official Website</a>
+                <a href="https://platapay.ph/about" target="_blank">About Us</a>
+                <a href="https://platapay.ph/contact" target="_blank">Contact</a>
+                <a href="https://platapay.ph/privacy" target="_blank">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2024 PlataPay by InnovateHub Inc. All rights reserved. | Innovating Payments</p>
+        </div>
+    </footer>
+
+    <!-- Three.js 3D Effects Script -->
+    <script>
+        // Three.js Background Animation
+        (function() {
+            const canvas = document.getElementById('three-canvas');
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 30;
+
+            // Create floating particles
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 2000;
+            const posArray = new Float32Array(particlesCount * 3);
+
+            for (let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 100;
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.15,
+                color: 0xc9a227,
+                transparent: true,
+                opacity: 0.6,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+
+            // Create floating coins (torus geometry)
+            const coins = [];
+            const coinGeometry = new THREE.TorusGeometry(1, 0.3, 16, 32);
+            const coinMaterial = new THREE.MeshBasicMaterial({ 
+                color: 0xc9a227, 
+                wireframe: true,
+                transparent: true,
+                opacity: 0.3
+            });
+
+            for (let i = 0; i < 20; i++) {
+                const coin = new THREE.Mesh(coinGeometry, coinMaterial);
+                coin.position.set(
+                    (Math.random() - 0.5) * 80,
+                    (Math.random() - 0.5) * 80,
+                    (Math.random() - 0.5) * 40
+                );
+                coin.rotation.x = Math.random() * Math.PI;
+                coin.rotation.y = Math.random() * Math.PI;
+                coin.userData = {
+                    rotationSpeed: Math.random() * 0.02 + 0.01,
+                    floatSpeed: Math.random() * 0.005 + 0.002,
+                    floatOffset: Math.random() * Math.PI * 2
+                };
+                coins.push(coin);
+                scene.add(coin);
+            }
+
+            // Mouse interaction
+            let mouseX = 0;
+            let mouseY = 0;
+
+            document.addEventListener('mousemove', (event) => {
+                mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+                mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+            });
+
+            // Animation loop
+            let time = 0;
+            function animate() {
+                requestAnimationFrame(animate);
+                time += 0.01;
+
+                // Rotate particles
+                particlesMesh.rotation.y += 0.0005;
+                particlesMesh.rotation.x += 0.0002;
+
+                // Move particles based on mouse
+                particlesMesh.rotation.y += mouseX * 0.0005;
+                particlesMesh.rotation.x += mouseY * 0.0005;
+
+                // Animate coins
+                coins.forEach((coin, i) => {
+                    coin.rotation.x += coin.userData.rotationSpeed;
+                    coin.rotation.y += coin.userData.rotationSpeed * 0.5;
+                    coin.position.y += Math.sin(time + coin.userData.floatOffset) * coin.userData.floatSpeed;
+                });
+
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            // Handle resize
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        })();
+
+        // Create floating coin elements
+        (function() {
+            const container = document.getElementById('floatingCoins');
+            for (let i = 0; i < 15; i++) {
+                const coin = document.createElement('div');
+                coin.className = 'coin';
+                coin.style.left = Math.random() * 100 + '%';
+                coin.style.animationDelay = Math.random() * 15 + 's';
+                coin.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(coin);
+            }
+        })();
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card, .feature-card, .step-card, .benefit-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        function animateCounter(element, target, suffix = '') {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString() + suffix;
+            }, 30);
+        }
+
+        // Trigger counter animation when stats section is visible
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers[0].textContent = '50K+';
+                    statNumbers[1].textContent = '₱1B+';
+                    statNumbers[2].textContent = '500+';
+                    statNumbers[3].textContent = '24/7';
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statsObserver.observe(document.querySelector('.stats-section'));
+    </script>
+</body>
+</html>
